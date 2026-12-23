@@ -153,3 +153,944 @@
       <div class="disclaimer-box"><strong>Aviso importante:</strong> O Acolhe não é um serviço de emergência 24h. Em caso de crise aguda ou risco imediato: no <strong>Brasil</strong> ligue <strong>188 (CVV)</strong> ou <strong>192 (SAMU)</strong>; na <strong>França</strong> ligue <strong>3114</strong> ou <strong>112</strong>; em outros países, procure o serviço de urgência local.</div>
       <div class="app-footer">Acolhe — Rede de Acesso à Psicanálise</div>
     </section>
+    <section id="view-form-paciente" class="view-section">
+      <div class="card">
+        <div class="pill-tag" style="margin-bottom:0.7rem;">Triagem Responsável</div>
+        <h2 style="font-size:1.35rem; font-weight:600; margin-bottom:0.35rem;">Solicitação de Atendimento</h2>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">Você iniciará com 4 sessões gratuitas de acolhimento. Após a 4ª sessão, a continuidade pode ser combinada diretamente com o profissional em valor social.</p>
+        <form onsubmit="handlePacienteSubmit(event)">
+          <div class="section-block-title">A. Identificação e Localização</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Nome completo</label><input type="text" name="nome" placeholder="Ex: Marina Oliveira" required></div>
+            <div class="form-group"><label>Idade</label><input type="number" name="idade" min="18" max="110" placeholder="Ex: 29" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>E-mail</label><input type="email" name="email" placeholder="marina@exemplo.com" required></div>
+            <div class="form-group"><label>WhatsApp (com DDI do país)</label><input type="tel" name="whatsapp" placeholder="Ex: +33 6 12 34 56 78 ou +55 11..." required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>País onde mora atualmente</label><input type="text" name="pais" placeholder="Ex: França, Portugal, Brasil..." required></div>
+            <div class="form-group"><label>Cidade</label><input type="text" name="cidade" placeholder="Ex: Lyon, Lisboa, São Paulo..." required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Seu fuso horário</label><input type="text" name="fuso_horario" placeholder="Ex: Paris (CET) / Brasília (BRT)" required></div>
+            <div class="form-group"><label>Disponibilidade de dias e horários</label><input type="text" name="disponibilidade" placeholder="Ex: Seg/Qua após 18h (fuso local)" required></div>
+          </div>
+          <div class="section-block-title">B. Demanda Emocional</div>
+          <div class="form-group">
+            <label>Principal tema que te traz aqui</label>
+            <select name="demanda_categoria" required>
+              <option value="Adaptação cultural / Imigração / Saudade">Adaptação cultural / Imigração / Saudade</option>
+              <option value="Ansiedade / Angústia / Estresse">Ansiedade / Angústia / Estresse</option>
+              <option value="Luto / Separação / Mudanças de vida">Luto / Separação / Mudanças de vida</option>
+              <option value="Relacionamentos / Família">Relacionamentos / Família</option>
+              <option value="Questões profissionais / Identidade">Questões profissionais / Identidade</option>
+              <option value="Outro tema subjetivo">Outro tema subjetivo</option>
+            </select>
+          </div>
+          <div class="form-group"><label>O que levou você a procurar atendimento neste momento?</label><textarea name="demanda_resumo" rows="3" placeholder="Conte de forma breve..." required></textarea></div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Já realizou acompanhamento antes?</label>
+              <select name="ja_fez_terapia" required>
+                <option value="Não, seria a primeira vez">Não, seria a primeira vez</option>
+                <option value="Sim, no passado">Sim, no passado</option>
+                <option value="Sim, recentemente">Sim, recentemente</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Alguma necessidade específica?</label><input type="text" name="necessidade_especifica" placeholder="Opcional"></div>
+          </div>
+          <div class="section-block-title">C. Condição Financeira</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Está trabalhando atualmente?</label>
+              <select name="trabalha_atualmente" required>
+                <option value="Sim">Sim</option>
+                <option value="Parcialmente / Freelancer">Parcialmente / Freelancer</option>
+                <option value="Não / Estudante / Sem renda">Não / Estudante / Sem renda</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Faixa de renda mensal aproximada</label><input type="text" name="faixa_renda" placeholder="Ex: Até € 1.200 / Até 2 salários mínimos" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Quanto conseguiria investir/mês após as 4 sessões?</label><input type="text" name="quanto_pode_investir" placeholder="Ex: € 80/mês, R$ 200/mês ou R$ 0" required></div>
+            <div class="form-group">
+              <label>Precisa exclusivamente de gratuidade agora?</label>
+              <select name="exclusivo_gratuito" required>
+                <option value="Não, consigo valor social após as 4 sessões">Não, consigo valor social após as 4 sessões</option>
+                <option value="Sim, no momento só consigo gratuito">Sim, no momento só consigo gratuito</option>
+              </select>
+            </div>
+          </div>
+          <div class="section-block-title">D. Preferências de Atendimento</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Preferência de gênero do(a) profissional</label>
+              <select name="pref_genero">
+                <option value="Indiferente">Indiferente</option>
+                <option value="Profissional mulher">Profissional mulher</option>
+                <option value="Profissional homem">Profissional homem</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Modalidade</label>
+              <select name="pref_modalidade">
+                <option value="Online">Online</option>
+                <option value="Presencial (se houver na cidade)">Presencial (se houver na minha cidade)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Faixa etária de preferência do profissional (opcional)</label><input type="text" name="pref_faixa_etaria" placeholder="Ex: Indiferente"></div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="check-lgpd-pac" required>
+            <label for="check-lgpd-pac" style="margin:0; font-weight:400;">Compreendo que o Acolhe oferece <strong>4 sessões iniciais gratuitas</strong> (sem garantia de gratuidade contínua após a 4ª sessão), que <strong>não é um serviço de emergência médica</strong>, e autorizo o uso destes dados para triagem e encaminhamento (LGPD/RGPD).</label>
+          </div>
+          <button type="submit" id="btn-submit-paciente" class="btn-primary">Enviar Solicitação de Atendimento</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-form-profissional" class="view-section">
+      <div class="card">
+        <div class="pill-tag" style="margin-bottom:0.7rem;">Avaliação de Ingresso</div>
+        <h2 style="font-size:1.35rem; font-weight:600; margin-bottom:0.35rem;">Cadastro de Psicanalistas</h2>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1rem;">Avaliamos formação, análise pessoal e supervisão antes de encaminhar pacientes. Sua senha abaixo dará acesso ao Portal quando sua candidatura for aprovada.</p>
+        <form onsubmit="handleProfissionalSubmit(event)">
+          <div class="section-block-title">1. Contato e Acesso ao Portal</div>
+          <div class="grid-2">
+            <div class="form-group"><label>Nome completo</label><input type="text" name="nome" placeholder="Ex: Dra. Beatriz Campos" required></div>
+            <div class="form-group"><label>WhatsApp (com DDI)</label><input type="tel" name="whatsapp" placeholder="Ex: +55 11 98888-0000 ou +33..." required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>E-mail (será seu login no Portal)</label><input type="email" name="email" placeholder="beatriz@exemplo.com" required></div>
+            <div class="form-group"><label>Crie uma senha para o Portal</label><input type="password" name="senha" minlength="6" placeholder="Mínimo 6 caracteres" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>País de residência</label><input type="text" name="pais_residencia" placeholder="Ex: Brasil, França, Portugal..." required></div>
+            <div class="form-group"><label>Fuso horário de atuação</label><input type="text" name="fuso_horario" placeholder="Ex: Brasília (BRT) / Paris (CET)" required></div>
+          </div>
+          <div class="section-block-title">2. Tripé Psicanalítico e Experiência</div>
+          <div class="form-group"><label>Formação em Psicanálise (Instituição, ano e carga horária)</label><textarea name="formacao" rows="2" placeholder="Instituição, certificado e carga horária..." required></textarea></div>
+          <div class="grid-2">
+            <div class="form-group"><label>Tempo de atuação clínica</label><input type="text" name="tempo_atuacao" placeholder="Ex: 3 anos" required></div>
+            <div class="form-group"><label>Referenciais teóricos / Abordagem</label><input type="text" name="abordagem" placeholder="Ex: Freud, Lacan, Winnicott..." required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Análise pessoal (realiza ou realizou? Quanto tempo?)</label><input type="text" name="analise_pessoal" placeholder="Ex: Semanal há 4 anos" required></div>
+            <div class="form-group"><label>Supervisão clínica (possui e frequência?)</label><input type="text" name="supervisao" placeholder="Ex: Quinzenal individual" required></div>
+          </div>
+          <div class="form-group"><label>Experiência e público atendido</label><input type="text" name="publico_experiencia" placeholder="Ex: Adultos, brasileiros no exterior..."></div>
+          <div class="section-block-title">3. Disponibilidade e Valor Social</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Modalidade</label>
+              <select name="modalidade" required>
+                <option value="Online">Somente Online</option>
+                <option value="Online e Presencial">Online e Presencial</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Quantas vagas pode abrir agora?</label><input type="number" name="vagas_disponiveis" min="1" max="20" value="2" required></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Horários disponíveis</label><input type="text" name="disponibilidade" placeholder="Ex: Ter/Qui 14h às 20h (BRT)" required></div>
+            <div class="form-group"><label>Valor social pretendido após as 4 sessões</label><input type="text" name="valor_social" placeholder="Ex: R$ 70 a R$ 120 / € 25 a € 35" required></div>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="check-etica-prof" required>
+            <label for="check-etica-prof" style="margin:0; font-weight:400;">Compreendo que as <strong>4 primeiras sessões são gratuitas</strong>, que esta análise <strong>não equivale a certificação profissional</strong>, e que o Acolhe oferece encaminhamentos sem garantia de continuidade financeira.</label>
+          </div>
+          <button type="submit" id="btn-submit-profissional" class="btn-primary">Enviar Cadastro para Avaliação</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-diario" class="view-section">
+      <div class="card">
+        <h2 style="font-size:1.35rem; font-weight:600; margin-bottom:0.35rem;">Caderno de Percepções e Sonhos</h2>
+        <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:1.4rem;">Use o mesmo e-mail informado na sua solicitação. Apenas o(a) psicanalista designado(a) para você e a coordenação poderão ler estes registros.</p>
+        <form onsubmit="handleDiarioSubmit(event)">
+          <div class="grid-2">
+            <div class="form-group"><label>Nome completo</label><input type="text" name="nome" placeholder="Seu nome" required></div>
+            <div class="form-group"><label>E-mail cadastrado no Acolhe</label><input type="email" name="email" placeholder="seu-email@exemplo.com" required></div>
+          </div>
+          <div class="form-group">
+            <label>Natureza do registro</label>
+            <select name="tipo" required>
+              <option value="Sonho">Sonho noturno</option>
+              <option value="Percepção / Angústia">Percepção subjetiva / Angústia</option>
+              <option value="Associação Livre">Associação livre / Pensamento espontâneo</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Relato livre</label><textarea name="conteudo" rows="5" placeholder="Escreva com liberdade..." required></textarea></div>
+          <button type="submit" id="btn-submit-diario" class="btn-primary">Salvar no Diário Clínico</button>
+        </form>
+        <div style="margin-top:2rem; border-top:1px solid var(--border-color); padding-top:1.4rem;">
+          <h3 style="font-size:0.9rem; font-weight:600; margin-bottom:0.8rem;">Anotações recentes salvas neste aparelho:</h3>
+          <div id="historico-local-diario" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-confirmacao" class="view-section">
+      <div class="card" style="text-align:center; padding:3.2rem 1.5rem;">
+        <h2 style="font-size:1.4rem; font-weight:600; margin-bottom:0.6rem; color:var(--earth-dark);">Registro Concluído</h2>
+        <p id="confirm-msg" style="color:var(--text-muted); font-size:0.92rem; margin-bottom:2rem; max-width:460px; margin-left:auto; margin-right:auto;">Recebemos suas informações com segurança.</p>
+        <button class="btn-primary" style="max-width:240px; margin:0 auto;" onclick="navigate('home')">Voltar ao Início</button>
+      </div>
+    </section>
+    <section id="view-portal" class="view-section">
+      <div id="login-box" class="card" style="max-width:420px; margin:2rem auto;">
+        <h2 style="font-size:1.3rem; font-weight:600; margin-bottom:0.35rem; text-align:center;">Portal Acolhe</h2>
+        <p style="color:var(--text-muted); font-size:0.82rem; text-align:center; margin-bottom:1.5rem;">Acesso exclusivo para a coordenação e para os psicanalistas da rede.</p>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group"><label>E-mail cadastrado</label><input type="email" id="portal-email" placeholder="seu-email@exemplo.com" required></div>
+          <div class="form-group"><label>Senha</label><input type="password" id="portal-pass" placeholder="Digite sua senha" required></div>
+          <button type="submit" id="btn-login" class="btn-primary">Entrar no Portal</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.3rem; flex-wrap:wrap; gap:0.8rem;">
+          <div>
+            <div class="pill-tag" style="margin-bottom:0.35rem;">Coordenação Geral</div>
+            <h2 style="font-size:1.35rem; font-weight:600; letter-spacing:-0.02em;">CRM da Rede Acolhe</h2>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-secondary" onclick="carregarDadosAdmin()">Atualizar</button>
+            <button class="btn-secondary" onclick="handleLogout()">Sair</button>
+          </div>
+        </div>
+
+        <div class="crm-stats">
+          <div class="stat-card"><span>Prof. p/ Aprovar</span><p id="stat-prof-pendentes">0</p><small id="stat-prof-ativos">0 ativos na rede</small></div>
+          <div class="stat-card"><span>Prof. Aguardando</span><p id="stat-prof-aguardando">0</p><small id="stat-prof-atendendo">0 atendendo</small></div>
+          <div class="stat-card"><span>Pac. Solicitando</span><p id="stat-pac-triagem">0</p><small id="stat-pac-aguardando">0 aguardando match</small></div>
+          <div class="stat-card"><span>Em Atendimento</span><p id="stat-matches-ativos">0</p><small id="stat-pac-total">0 pacientes no total</small></div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-btn-profissionais" onclick="switchAdminTab('profissionais')">Profissionais</button>
+          <button class="tab-btn" id="tab-btn-pacientes" onclick="switchAdminTab('pacientes')">Pacientes</button>
+          <button class="tab-btn" id="tab-btn-encaminhamentos" onclick="switchAdminTab('encaminhamentos')">Encaminhamentos (Matches)</button>
+          <button class="tab-btn" id="tab-btn-diarios" onclick="switchAdminTab('diarios')">Diários</button>
+        </div>
+
+        <div class="card" style="padding:1.2rem;">
+          <div id="admin-filter-bar" class="filter-bar"></div>
+          <div class="table-container"><table id="admin-table"><thead></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div id="prof-dashboard" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.3rem; flex-wrap:wrap; gap:0.8rem;">
+          <div>
+            <div class="pill-tag" style="margin-bottom:0.35rem;">Área do Especialista</div>
+            <h2 id="prof-welcome-name" style="font-size:1.35rem; font-weight:600;">Meu Painel Clínico</h2>
+            <p id="prof-status-line" style="color:var(--text-muted); font-size:0.82rem;"></p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn-secondary" onclick="carregarDadosProfissional()">Atualizar</button>
+            <button class="btn-secondary" onclick="handleLogout()">Sair</button>
+          </div>
+        </div>
+
+        <div id="prof-pending-banner" class="card" style="display:none; text-align:center; padding:2.5rem 1.5rem;">
+          <h3 style="font-size:1.15rem; margin-bottom:0.5rem;">Cadastro em Análise</h3>
+          <p id="prof-pending-msg" style="color:var(--text-muted); font-size:0.9rem; max-width:460px; margin:0 auto;">A coordenação do Acolhe está avaliando suas informações. Assim que seu perfil for aprovado, os pacientes encaminhados para você aparecerão aqui.</p>
+        </div>
+
+        <div id="prof-active-area" style="display:none;">
+          <div class="card" style="padding:1.1rem 1.3rem; background:var(--bg-subtle);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+              <div><strong style="font-size:0.88rem; display:block;">Minha Disponibilidade na Rede</strong><small id="prof-info-resumo" style="color:var(--text-muted);"></small></div>
+              <button class="btn-secondary" style="background:#FFF;" onclick="abrirModalMeuPerfilProf()">Atualizar Vagas / Status</button>
+            </div>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn active" id="prof-tab-pacientes" onclick="switchProfTab('pacientes')">Meus Pacientes</button>
+            <button class="tab-btn" id="prof-tab-diarios" onclick="switchProfTab('diarios')">Diários dos Meus Pacientes</button>
+          </div>
+          <div class="card" style="padding:1.2rem;">
+            <div class="table-container"><table id="prof-table"><thead></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="helpModal" onclick="closeHelpModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 style="font-size:1.15rem; font-weight:600; margin-bottom:0.5rem; color:var(--earth-dark);">Apoio e Urgência 24h</h3>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.1rem; line-height:1.5;">O Acolhe não realiza atendimentos de emergência. Em momentos de crise aguda ou risco imediato, procure os serviços públicos gratuitos 24 horas:</p>
+      <div class="info-row"><span>Brasil — CVV (Apoio Emocional)</span><strong>Ligue 188</strong> (ou cvv.org.br) · Urgência médica: <strong>192 (SAMU)</strong></div>
+      <div class="info-row"><span>França — Prévention du Suicide / Urgences</span><strong>Ligue 3114</strong> (24h/7j gratuito) · Urgência europeia: <strong>112</strong> ou <strong>15 (SAMU)</strong></div>
+      <div class="info-row" style="margin-bottom:1.2rem;"><span>Outros países</span><strong>Procure o número de emergência médica local ou hospital mais próximo.</strong></div>
+      <button class="btn-primary" onclick="closeHelpModal()">Fechar</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="detailModal" onclick="closeDetailModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h3 id="detailModalTitle" style="font-size:1.12rem; font-weight:600; color:var(--earth-dark);">Detalhes</h3>
+        <button class="btn-secondary" onclick="closeDetailModal()" style="padding:0.25rem 0.65rem;">Fechar</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+<script>
+    const SUPABASE_URL = 'https://jyqcxxzpnoabdhhktvii.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_jTYkFvhedqCp00MlpgB3sA_U9MTJJnf';
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentRole = null;
+    let currentAdminTab = 'profissionais';
+    let currentAdminFilter = 'Todos';
+    let currentProfTab = 'pacientes';
+
+    let adminState = { profissionais: [], pacientes: [], encaminhamentos: [], diarios: [] };
+    let profState = { perfil: null, encaminhamentos: [], diarios: [] };
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildWppLink(rawPhone, message) {
+      const digits = (rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      const finalNumber = (digits.length <= 11 && !String(rawPhone).trim().startsWith('+')) ? '55' + digits : digits;
+      return `https://wa.me/${finalNumber}${message ? '?text=' + encodeURIComponent(message) : ''}`;
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'Para aprovação': 'badge-amber',
+        'Aprovado - Aguardando paciente': 'badge-blue',
+        'Em atendimento': 'badge-green',
+        'Pausado': 'badge-gray',
+        'Recusado': 'badge-red',
+        'Solicitado / Triagem': 'badge-amber',
+        'Aguardando especialista': 'badge-blue',
+        'Concluído': 'badge-gray',
+        'Arquivado': 'badge-gray',
+        'Encaminhado': 'badge-blue',
+        'Sessões gratuitas (em curso)': 'badge-amber',
+        'Continuidade valor social': 'badge-green',
+        'Encerrado': 'badge-gray'
+      };
+      return `<span class="badge ${map[status] || 'badge-gray'}">${escapeHtml(status)}</span>`;
+    }
+
+    function navigate(viewId) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const navMap = { 'form-paciente': 'nav-paciente', 'form-profissional': 'nav-profissional', 'diario': 'nav-diario', 'portal': 'nav-portal' };
+      if (navMap[viewId]) document.getElementById(navMap[viewId])?.classList.add('active');
+      window.scrollTo(0, 0);
+      if (viewId === 'diario') renderHistoricoLocalDiario();
+    }
+
+    function openHelpModal() { document.getElementById('helpModal').style.display = 'flex'; }
+    function closeHelpModal() { document.getElementById('helpModal').style.display = 'none'; }
+    function openDetailModal(title, html) {
+      document.getElementById('detailModalTitle').innerText = title;
+      document.getElementById('detailModalBody').innerHTML = html;
+      document.getElementById('detailModal').style.display = 'flex';
+    }
+    function closeDetailModal() { document.getElementById('detailModal').style.display = 'none'; }
+
+    async function handlePacienteSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-submit-paciente');
+      btn.disabled = true; btn.innerText = 'Enviando...';
+      const fd = new FormData(event.target);
+      const payload = {
+        nome: fd.get('nome').trim(),
+        idade: parseInt(fd.get('idade')) || null,
+        email: fd.get('email').trim().toLowerCase(),
+        whatsapp: fd.get('whatsapp').trim(),
+        pais: fd.get('pais').trim(),
+        cidade: fd.get('cidade').trim(),
+        fuso_horario: fd.get('fuso_horario').trim(),
+        disponibilidade: fd.get('disponibilidade').trim(),
+        demanda_categoria: fd.get('demanda_categoria'),
+        demanda_resumo: fd.get('demanda_resumo').trim(),
+        ja_fez_terapia: fd.get('ja_fez_terapia'),
+        necessidade_especifica: (fd.get('necessidade_especifica') || '').trim(),
+        trabalha_atualmente: fd.get('trabalha_atualmente'),
+        faixa_renda: fd.get('faixa_renda').trim(),
+        quanto_pode_investir: fd.get('quanto_pode_investir').trim(),
+        exclusivo_gratuito: fd.get('exclusivo_gratuito'),
+        pref_genero: fd.get('pref_genero'),
+        pref_modalidade: fd.get('pref_modalidade'),
+        pref_faixa_etaria: (fd.get('pref_faixa_etaria') || '').trim(),
+        consentimento_lgpd: true,
+        status: 'Solicitado / Triagem'
+      };
+      try {
+        const { error } = await db.from('rede_pacientes').insert([payload]);
+        if (error) throw error;
+        event.target.reset();
+        document.getElementById('confirm-msg').innerText = 'Recebemos sua solicitação de atendimento. Nossa coordenação fará a triagem para buscar um(a) psicanalista compatível com seu horário e fuso.';
+        navigate('confirmacao');
+      } catch (err) {
+        alert('Erro ao enviar solicitação: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.innerText = 'Enviar Solicitação de Atendimento';
+      }
+    }
+
+    async function handleProfissionalSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-submit-profissional');
+      btn.disabled = true; btn.innerText = 'Registrando candidatura...';
+      const fd = new FormData(event.target);
+      const email = fd.get('email').trim().toLowerCase();
+      const password = fd.get('senha');
+      try {
+        const { data: authData, error: authErr } = await db.auth.signUp({ email, password });
+        if (authErr) throw authErr;
+        const payload = {
+          user_id: authData.user ? authData.user.id : null,
+          nome: fd.get('nome').trim(),
+          email: email,
+          whatsapp: fd.get('whatsapp').trim(),
+          pais_residencia: fd.get('pais_residencia').trim(),
+          fuso_horario: fd.get('fuso_horario').trim(),
+          formacao: fd.get('formacao').trim(),
+          tempo_atuacao: fd.get('tempo_atuacao').trim(),
+          analise_pessoal: fd.get('analise_pessoal').trim(),
+          supervisao: fd.get('supervisao').trim(),
+          publico_experiencia: (fd.get('publico_experiencia') || '').trim(),
+          abordagem: fd.get('abordagem').trim(),
+          modalidade: fd.get('modalidade'),
+          vagas_disponiveis: parseInt(fd.get('vagas_disponiveis')) || 1,
+          disponibilidade: fd.get('disponibilidade').trim(),
+          valor_social: fd.get('valor_social').trim(),
+          status: 'Para aprovação'
+        };
+        const { error: dbErr } = await db.from('rede_profissionais').insert([payload]);
+        if (dbErr) throw dbErr;
+        if (authData.session) await db.auth.signOut();
+        event.target.reset();
+        document.getElementById('confirm-msg').innerText = 'Seu cadastro foi enviado para avaliação da coordenação. Assim que for aprovado, você poderá acessar o Portal com seu e-mail e senha para acompanhar os pacientes encaminhados.';
+        navigate('confirmacao');
+      } catch (err) {
+        alert('Erro ao cadastrar profissional: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.innerText = 'Enviar Cadastro para Avaliação';
+      }
+    }
+
+    async function handleDiarioSubmit(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-submit-diario');
+      btn.disabled = true; btn.innerText = 'Salvando...';
+      const fd = new FormData(event.target);
+      const nota = {
+        paciente_nome: fd.get('nome').trim(),
+        paciente_email: fd.get('email').trim().toLowerCase(),
+        tipo: fd.get('tipo'),
+        conteudo: fd.get('conteudo').trim()
+      };
+      try {
+        const { error } = await db.from('rede_diarios').insert([nota]);
+        if (error) throw error;
+        const historico = JSON.parse(localStorage.getItem('acolhe_rede_diario') || '[]');
+        historico.unshift({ ...nota, data: new Date().toLocaleDateString('pt-BR') });
+        localStorage.setItem('acolhe_rede_diario', JSON.stringify(historico.slice(0, 20)));
+        event.target.reset();
+        document.getElementById('confirm-msg').innerText = `Seu registro (${nota.tipo}) foi salvo com segurança no diário clínico.`;
+        navigate('confirmacao');
+      } catch (err) {
+        alert('Erro ao salvar no diário: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.innerText = 'Salvar no Diário Clínico';
+      }
+    }
+
+    function renderHistoricoLocalDiario() {
+      const box = document.getElementById('historico-local-diario');
+      const historico = JSON.parse(localStorage.getItem('acolhe_rede_diario') || '[]');
+      if (historico.length === 0) {
+        box.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">Nenhum relato salvo neste aparelho ainda.</p>`;
+        return;
+      }
+      box.innerHTML = historico.map(h => `
+        <div style="background:var(--bg-subtle); padding:0.85rem 1rem; border-radius:8px; font-size:0.85rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+            <strong>${escapeHtml(h.tipo)}</strong>
+            <span style="color:var(--text-muted); font-size:0.75rem;">${escapeHtml(h.data)}</span>
+          </div>
+          <p style="color:var(--text-muted); white-space:pre-wrap; font-size:0.82rem; line-height:1.5;">${escapeHtml(h.conteudo)}</p>
+        </div>
+      `).join('');
+    }
+
+    async function handleLogin(event) {
+      event.preventDefault();
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true; btn.innerText = 'Entrando...';
+      const email = document.getElementById('portal-email').value.trim().toLowerCase();
+      const password = document.getElementById('portal-pass').value;
+      try {
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        await carregarPortalPorPerfil();
+      } catch (err) {
+        alert('Falha no login: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.innerText = 'Entrar no Portal';
+      }
+    }
+
+    async function handleLogout() {
+      await db.auth.signOut();
+      currentRole = null;
+      document.getElementById('login-box').style.display = 'block';
+      document.getElementById('admin-dashboard').style.display = 'none';
+      document.getElementById('prof-dashboard').style.display = 'none';
+      navigate('home');
+    }
+
+    async function carregarPortalPorPerfil() {
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) return;
+      const { data: perfil } = await db.from('rede_perfis').select('role').eq('id', user.id).maybeSingle();
+      currentRole = perfil ? perfil.role : 'profissional';
+      document.getElementById('login-box').style.display = 'none';
+      if (currentRole === 'admin') {
+        document.getElementById('prof-dashboard').style.display = 'none';
+        document.getElementById('admin-dashboard').style.display = 'block';
+        await carregarDadosAdmin();
+      } else {
+        document.getElementById('admin-dashboard').style.display = 'none';
+        document.getElementById('prof-dashboard').style.display = 'block';
+        await carregarDadosProfissional();
+      }
+    }
+  async function carregarDadosAdmin() {
+      try {
+        const [resProf, resPac, resEnc, resDia] = await Promise.all([
+          db.from('rede_profissionais').select('*').order('id', { ascending: false }),
+          db.from('rede_pacientes').select('*').order('id', { ascending: false }),
+          db.from('rede_encaminhamentos').select('*').order('id', { ascending: false }),
+          db.from('rede_diarios').select('*').order('id', { ascending: false })
+        ]);
+        adminState.profissionais = resProf.data || [];
+        adminState.pacientes = resPac.data || [];
+        adminState.encaminhamentos = resEnc.data || [];
+        adminState.diarios = resDia.data || [];
+        atualizarStatsAdmin();
+        renderAdminFiltros();
+        renderAdminTabela();
+      } catch (err) {
+        alert('Erro ao carregar dados do CRM: ' + err.message);
+      }
+    }
+
+    function atualizarStatsAdmin() {
+      const p = adminState.profissionais, pac = adminState.pacientes, enc = adminState.encaminhamentos;
+      const profPendentes = p.filter(x => x.status === 'Para aprovação').length;
+      const profAguardando = p.filter(x => x.status === 'Aprovado - Aguardando paciente').length;
+      const profAtendendo = p.filter(x => x.status === 'Em atendimento').length;
+      document.getElementById('stat-prof-pendentes').innerText = profPendentes;
+      document.getElementById('stat-prof-ativos').innerText = `${profAguardando + profAtendendo} aprovados na rede`;
+      document.getElementById('stat-prof-aguardando').innerText = profAguardando;
+      document.getElementById('stat-prof-atendendo').innerText = `${profAtendendo} em atendimento`;
+      document.getElementById('stat-pac-triagem').innerText = pac.filter(x => x.status === 'Solicitado / Triagem').length;
+      document.getElementById('stat-pac-aguardando').innerText = `${pac.filter(x => x.status === 'Aguardando especialista').length} aguardando match`;
+      document.getElementById('stat-matches-ativos').innerText = enc.filter(x => x.status !== 'Encerrado').length;
+      document.getElementById('stat-pac-total').innerText = `${pac.length} solicitações no total`;
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab; currentAdminFilter = 'Todos';
+      document.querySelectorAll('#admin-dashboard .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-btn-' + tab)?.classList.add('active');
+      renderAdminFiltros();
+      renderAdminTabela();
+    }
+
+    function setAdminFilter(filter) {
+      currentAdminFilter = filter;
+      renderAdminFiltros();
+      renderAdminTabela();
+    }
+
+    function renderAdminFiltros() {
+      const bar = document.getElementById('admin-filter-bar');
+      let filters = [];
+      if (currentAdminTab === 'profissionais') filters = ['Todos', 'Para aprovação', 'Aprovado - Aguardando paciente', 'Em atendimento', 'Pausado', 'Recusado'];
+      else if (currentAdminTab === 'pacientes') filters = ['Todos', 'Solicitado / Triagem', 'Aguardando especialista', 'Em atendimento', 'Concluído'];
+      else if (currentAdminTab === 'encaminhamentos') filters = ['Todos', 'Encaminhado', 'Sessões gratuitas (em curso)', 'Continuidade valor social', 'Encerrado'];
+      else { bar.innerHTML = ''; return; }
+      bar.innerHTML = filters.map(f => `<button class="filter-chip ${currentAdminFilter === f ? 'active' : ''}" onclick="setAdminFilter('${f}')">${escapeHtml(f)}</button>`).join('');
+    }
+
+    function renderAdminTabela() {
+      const table = document.getElementById('admin-table');
+      const thead = table.querySelector('thead'), tbody = table.querySelector('tbody');
+      thead.innerHTML = ''; tbody.innerHTML = '';
+
+      if (currentAdminTab === 'profissionais') {
+        thead.innerHTML = `<tr><th>Profissional</th><th>País / Fuso</th><th>Vagas / Valor Social</th><th>Status</th><th>Ações</th></tr>`;
+        const lista = currentAdminFilter === 'Todos' ? adminState.profissionais : adminState.profissionais.filter(p => p.status === currentAdminFilter);
+        if (lista.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum profissional neste filtro.</td></tr>`; return; }
+        lista.forEach(p => {
+          const matchesCount = adminState.encaminhamentos.filter(e => e.profissional_id === p.id && e.status !== 'Encerrado').length;
+          tbody.innerHTML += `<tr>
+            <td><strong>${escapeHtml(p.nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(p.email)}</small></td>
+            <td>${escapeHtml(p.pais_residencia)}<br><small style="color:var(--text-muted);">${escapeHtml(p.fuso_horario)}</small></td>
+            <td><strong>${p.vagas_disponiveis} vaga(s)</strong> (${matchesCount} ativo(s))<br><small style="color:var(--text-muted);">${escapeHtml(p.valor_social)}</small></td>
+            <td>${statusBadge(p.status)}</td>
+            <td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalProfissionalAdmin(${p.id})">Avaliar / Gerir</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é da coordenação do Acolhe.`)}" target="_blank">WhatsApp</a></div></td>
+          </tr>`;
+        });
+      } else if (currentAdminTab === 'pacientes') {
+        thead.innerHTML = `<tr><th>Paciente</th><th>Local / Fuso</th><th>Demanda / Financeiro</th><th>Status</th><th>Ações</th></tr>`;
+        const lista = currentAdminFilter === 'Todos' ? adminState.pacientes : adminState.pacientes.filter(p => p.status === currentAdminFilter);
+        if (lista.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum paciente neste filtro.</td></tr>`; return; }
+        lista.forEach(pac => {
+          tbody.innerHTML += `<tr>
+            <td><strong>${escapeHtml(pac.nome)}</strong> (${pac.idade || '-'})<br><small style="color:var(--text-muted);">${escapeHtml(pac.email)}</small></td>
+            <td>${escapeHtml(pac.pais)} (${escapeHtml(pac.cidade || '-')})<br><small style="color:var(--text-muted);">${escapeHtml(pac.fuso_horario)}</small></td>
+            <td><span style="font-weight:500;">${escapeHtml(pac.demanda_categoria)}</span><br><small style="color:var(--text-muted);">Investe: ${escapeHtml(pac.quanto_pode_investir)}</small></td>
+            <td>${statusBadge(pac.status)}</td>
+            <td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalPacienteAdmin(${pac.id})">Ficha / Encaminhar</button><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, aqui é da coordenação do Acolhe sobre sua solicitação.`)}" target="_blank">WhatsApp</a></div></td>
+          </tr>`;
+        });
+      } else if (currentAdminTab === 'encaminhamentos') {
+        thead.innerHTML = `<tr><th>Paciente</th><th>Psicanalista</th><th>4 Sessões Gratuitas</th><th>Status</th><th>Ações</th></tr>`;
+        const lista = currentAdminFilter === 'Todos' ? adminState.encaminhamentos : adminState.encaminhamentos.filter(e => e.status === currentAdminFilter);
+        if (lista.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum encaminhamento neste filtro.</td></tr>`; return; }
+        lista.forEach(enc => {
+          const pac = adminState.pacientes.find(p => p.id === enc.paciente_id) || { nome: 'Paciente #' + enc.paciente_id };
+          const prof = adminState.profissionais.find(p => p.id === enc.profissional_id) || { nome: 'Profissional #' + enc.profissional_id };
+          tbody.innerHTML += `<tr>
+            <td><strong>${escapeHtml(pac.nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(pac.pais || '')}</small></td>
+            <td><strong>${escapeHtml(prof.nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(enc.valor_social_acordado || prof.valor_social || '')}</small></td>
+            <td><div class="session-counter"><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas - 1})">-</button><span style="font-weight:600; font-size:0.82rem;">${enc.sessoes_gratuitas_realizadas}/4</span><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas + 1})">+</button></div></td>
+            <td>${statusBadge(enc.status)}</td>
+            <td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalEncaminhamento(${enc.id}, true)">Gerir</button><button class="btn-secondary" style="color:#8E3B30;" onclick="excluirEncaminhamento(${enc.id}, ${enc.paciente_id})">Remover</button></div></td>
+          </tr>`;
+        });
+      } else if (currentAdminTab === 'diarios') {
+        thead.innerHTML = `<tr><th>Paciente</th><th>Tipo</th><th>Relato</th><th>Data</th></tr>`;
+        if (adminState.diarios.length === 0) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum relato no diário ainda.</td></tr>`; return; }
+        adminState.diarios.forEach(d => {
+          const dt = d.created_at ? new Date(d.created_at).toLocaleDateString('pt-BR') : '';
+          tbody.innerHTML += `<tr><td><strong>${escapeHtml(d.paciente_nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(d.paciente_email)}</small></td><td><span class="badge badge-gray">${escapeHtml(d.tipo)}</span></td><td style="max-width:320px; white-space:pre-wrap; font-size:0.82rem;">${escapeHtml(d.conteudo)}</td><td><small style="color:var(--text-muted);">${dt}</small></td></tr>`;
+        });
+      }
+    }
+
+    function abrirModalProfissionalAdmin(id) {
+      const p = adminState.profissionais.find(x => x.id === id);
+      if (!p) return;
+      const html = `
+        <div style="margin-bottom:0.9rem;">${statusBadge(p.status)}<h2 style="font-size:1.25rem; margin-top:0.35rem;">${escapeHtml(p.nome)}</h2><small style="color:var(--text-muted);">${escapeHtml(p.email)} · ${escapeHtml(p.whatsapp)}</small></div>
+        <div class="info-row"><span>País / Fuso / Modalidade</span><strong>${escapeHtml(p.pais_residencia)} · ${escapeHtml(p.fuso_horario)} · ${escapeHtml(p.modalidade)}</strong></div>
+        <div class="info-row"><span>Formação</span><p style="white-space:pre-wrap;">${escapeHtml(p.formacao)}</p></div>
+        <div class="info-row"><span>Atuação & Abordagem</span><strong>${escapeHtml(p.tempo_atuacao)} · ${escapeHtml(p.abordagem)}</strong></div>
+        <div class="info-row"><span>Análise Pessoal</span><strong>${escapeHtml(p.analise_pessoal)}</strong></div>
+        <div class="info-row"><span>Supervisão</span><strong>${escapeHtml(p.supervisao)}</strong></div>
+        <div class="info-row"><span>Público e Experiência</span><strong>${escapeHtml(p.publico_experiencia || 'Não informado')}</strong></div>
+        <div class="info-row"><span>Disponibilidade & Valor Social Pós-4 Sessões</span><strong>${escapeHtml(p.disponibilidade)} · ${escapeHtml(p.valor_social)}</strong></div>
+        <div style="background:var(--bg-subtle); padding:0.95rem; border-radius:10px; margin-top:1rem; border:1px solid var(--border-color);">
+          <strong style="font-size:0.8rem; text-transform:uppercase; display:block; margin-bottom:0.6rem;">Gestão da Coordenação</strong>
+          <div class="grid-2">
+            <div class="form-group"><label>Status na Rede</label><select id="adm-prof-status">
+              <option value="Para aprovação" ${p.status === 'Para aprovação' ? 'selected' : ''}>Para aprovação</option>
+              <option value="Aprovado - Aguardando paciente" ${p.status === 'Aprovado - Aguardando paciente' ? 'selected' : ''}>Aprovado - Aguardando paciente</option>
+              <option value="Em atendimento" ${p.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option>
+              <option value="Pausado" ${p.status === 'Pausado' ? 'selected' : ''}>Pausado</option>
+              <option value="Recusado" ${p.status === 'Recusado' ? 'selected' : ''}>Recusado</option>
+            </select></div>
+            <div class="form-group"><label>Vagas disponíveis</label><input type="number" id="adm-prof-vagas" min="0" value="${p.vagas_disponiveis}"></div>
+          </div>
+          <div class="form-group"><label>Valor social de referência</label><input type="text" id="adm-prof-valor" value="${escapeHtml(p.valor_social)}"></div>
+          <div class="form-group"><label>Notas internas da coordenação</label><textarea id="adm-prof-notas" rows="2">${escapeHtml(p.notas_admin || '')}</textarea></div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-primary" style="flex:1;" onclick="salvarProfissionalAdmin(${p.id})">Salvar Alterações</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é do Acolhe!`)}" target="_blank">WhatsApp</a></div>
+        </div>`;
+      openDetailModal('Ficha do Psicanalista', html);
+    }
+
+    async function salvarProfissionalAdmin(id) {
+      const status = document.getElementById('adm-prof-status').value;
+      const vagas_disponiveis = parseInt(document.getElementById('adm-prof-vagas').value) || 0;
+      const valor_social = document.getElementById('adm-prof-valor').value.trim();
+      const notas_admin = document.getElementById('adm-prof-notas').value.trim();
+      try {
+        const { error } = await db.from('rede_profissionais').update({ status, vagas_disponiveis, valor_social, notas_admin }).eq('id', id);
+        if (error) throw error;
+        closeDetailModal();
+        await carregarDadosAdmin();
+      } catch (err) { alert('Erro ao atualizar profissional: ' + err.message); }
+    }
+
+    function abrirModalPacienteAdmin(id) {
+      const pac = adminState.pacientes.find(x => x.id === id);
+      if (!pac) return;
+      const profsElegiveis = adminState.profissionais.filter(pr => pr.status === 'Aprovado - Aguardando paciente' || pr.status === 'Em atendimento');
+      const opcoesProf = profsElegiveis.length > 0
+        ? profsElegiveis.map(pr => `<option value="${pr.id}">${escapeHtml(pr.nome)} (${escapeHtml(pr.pais_residencia)} · ${pr.vagas_disponiveis} vaga(s) · ${escapeHtml(pr.valor_social)})</option>`).join('')
+        : `<option value="">Nenhum profissional aprovado disponível ainda</option>`;
+      const html = `
+        <div style="margin-bottom:0.9rem;">${statusBadge(pac.status)}<h2 style="font-size:1.25rem; margin-top:0.35rem;">${escapeHtml(pac.nome)} (${pac.idade || '-'} anos)</h2><small style="color:var(--text-muted);">${escapeHtml(pac.email)} · ${escapeHtml(pac.whatsapp)}</small></div>
+        <div class="info-row"><span>Localização & Fuso</span><strong>${escapeHtml(pac.cidade || '')}, ${escapeHtml(pac.pais)} · Fuso: ${escapeHtml(pac.fuso_horario)}</strong></div>
+        <div class="info-row"><span>Disponibilidade</span><strong>${escapeHtml(pac.disponibilidade)}</strong></div>
+        <div class="info-row"><span>Demanda (${escapeHtml(pac.demanda_categoria)})</span><p style="white-space:pre-wrap; margin-top:0.2rem;">${escapeHtml(pac.demanda_resumo)}</p></div>
+        <div class="info-row"><span>Histórico & Necessidade específica</span><strong>${escapeHtml(pac.ja_fez_terapia)} · ${escapeHtml(pac.necessidade_especifica || 'Nenhuma')}</strong></div>
+        <div class="info-row"><span>Financeiro</span><strong>Trabalha: ${escapeHtml(pac.trabalha_atualmente)} · Renda: ${escapeHtml(pac.faixa_renda)}<br>Investimento possível: ${escapeHtml(pac.quanto_pode_investir)} · ${escapeHtml(pac.exclusivo_gratuito)}</strong></div>
+        <div class="info-row"><span>Preferências</span><strong>${escapeHtml(pac.pref_genero)} · ${escapeHtml(pac.pref_modalidade)} · Idade prof: ${escapeHtml(pac.pref_faixa_etaria || 'Indiferente')}</strong></div>
+        <div style="background:var(--bg-subtle); padding:0.95rem; border-radius:10px; margin-top:1rem; border:1px solid var(--border-color);">
+          <strong style="font-size:0.8rem; text-transform:uppercase; display:block; margin-bottom:0.55rem;">Status & Notas da Triagem</strong>
+          <div class="form-group"><label>Status do Paciente</label><select id="adm-pac-status">
+            <option value="Solicitado / Triagem" ${pac.status === 'Solicitado / Triagem' ? 'selected' : ''}>Solicitado / Triagem</option>
+            <option value="Aguardando especialista" ${pac.status === 'Aguardando especialista' ? 'selected' : ''}>Aguardando especialista</option>
+            <option value="Em atendimento" ${pac.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option>
+            <option value="Concluído" ${pac.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+            <option value="Arquivado" ${pac.status === 'Arquivado' ? 'selected' : ''}>Arquivado</option>
+          </select></div>
+          <div class="form-group"><label>Notas da coordenação</label><textarea id="adm-pac-notas" rows="2">${escapeHtml(pac.notas_admin || '')}</textarea></div>
+          <button class="btn-secondary" style="width:100%; background:#FFF;" onclick="salvarPacienteAdmin(${pac.id})">Atualizar Status / Notas</button>
+        </div>
+        <div style="background:#FFF; padding:0.95rem; border-radius:10px; margin-top:0.9rem; border:1px solid var(--earth-accent);">
+          <strong style="font-size:0.82rem; color:var(--earth-dark); display:block; margin-bottom:0.55rem;">Encaminhar para Especialista (Criar Match)</strong>
+          <div class="form-group"><label>Escolher Psicanalista Aprovado</label><select id="match-prof-select">${opcoesProf}</select></div>
+          <div class="form-group"><label>Observação inicial (opcional)</label><input type="text" id="match-obs" placeholder="Ex: Compatível com horário europeu..."></div>
+          <button class="btn-primary" style="background:var(--green-call);" onclick="criarEncaminhamento(${pac.id})">Confirmar Encaminhamento</button>
+        </div>`;
+      openDetailModal('Ficha do Paciente', html);
+    }
+
+    async function salvarPacienteAdmin(id) {
+      const status = document.getElementById('adm-pac-status').value;
+      const notas_admin = document.getElementById('adm-pac-notas').value.trim();
+      try {
+        const { error } = await db.from('rede_pacientes').update({ status, notas_admin }).eq('id', id);
+        if (error) throw error;
+        closeDetailModal();
+        await carregarDadosAdmin();
+      } catch (err) { alert('Erro ao atualizar paciente: ' + err.message); }
+    }
+
+    async function criarEncaminhamento(pacienteId) {
+      const profId = parseInt(document.getElementById('match-prof-select').value);
+      if (!profId) { alert('Selecione um profissional aprovado.'); return; }
+      const obs = document.getElementById('match-obs').value.trim();
+      const prof = adminState.profissionais.find(p => p.id === profId);
+      try {
+        const { error: errEnc } = await db.from('rede_encaminhamentos').insert([{
+          paciente_id: pacienteId, profissional_id: profId, status: 'Encaminhado',
+          sessoes_gratuitas_realizadas: 0, valor_social_acordado: prof ? prof.valor_social : '', observacoes_match: obs
+        }]);
+        if (errEnc) throw errEnc;
+        await db.from('rede_pacientes').update({ status: 'Em atendimento' }).eq('id', pacienteId);
+        if (prof && prof.status === 'Aprovado - Aguardando paciente') {
+          await db.from('rede_profissionais').update({ status: 'Em atendimento' }).eq('id', profId);
+        }
+        closeDetailModal();
+        await carregarDadosAdmin();
+        switchAdminTab('encaminhamentos');
+      } catch (err) { alert('Erro ao encaminhar: ' + err.message); }
+    }
+  async function alterarSessoesGratuitas(encId, novoNumero) {
+      const clamped = Math.max(0, Math.min(4, novoNumero));
+      try {
+        const updates = { sessoes_gratuitas_realizadas: clamped };
+        if (clamped > 0 && clamped <= 4) updates.status = 'Sessões gratuitas (em curso)';
+        const { error } = await db.from('rede_encaminhamentos').update(updates).eq('id', encId);
+        if (error) throw error;
+        if (currentRole === 'admin') await carregarDadosAdmin();
+        else await carregarDadosProfissional();
+      } catch (err) { alert('Erro ao atualizar contador: ' + err.message); }
+    }
+
+    async function excluirEncaminhamento(encId, pacienteId) {
+      if (!confirm('Remover este encaminhamento? O paciente voltará para Aguardando especialista.')) return;
+      try {
+        const { error } = await db.from('rede_encaminhamentos').delete().eq('id', encId);
+        if (error) throw error;
+        await db.from('rede_pacientes').update({ status: 'Aguardando especialista' }).eq('id', pacienteId);
+        await carregarDadosAdmin();
+      } catch (err) { alert('Erro ao remover encaminhamento: ' + err.message); }
+    }
+
+    function abrirModalEncaminhamento(encId, isAdmin) {
+      const list = isAdmin ? adminState.encaminhamentos : profState.encaminhamentos;
+      const enc = list.find(e => e.id === encId);
+      if (!enc) return;
+      const pac = isAdmin ? (adminState.pacientes.find(p => p.id === enc.paciente_id) || {}) : (enc.paciente || {});
+      const prof = isAdmin ? (adminState.profissionais.find(p => p.id === enc.profissional_id) || {}) : (profState.perfil || {});
+      const html = `
+        <div style="margin-bottom:0.9rem;">${statusBadge(enc.status)}<h2 style="font-size:1.2rem; margin-top:0.35rem;">${escapeHtml(pac.nome || 'Paciente')}</h2><small style="color:var(--text-muted);">Psicanalista: ${escapeHtml(prof.nome || '')}</small></div>
+        <div class="info-row">
+          <span>Contato & Localização do Paciente</span>
+          <strong>${escapeHtml(pac.email || '')} · ${escapeHtml(pac.whatsapp || '')}</strong>
+          <div style="margin-top:0.25rem; font-size:0.8rem; color:var(--text-muted);">${escapeHtml(pac.cidade || '')}, ${escapeHtml(pac.pais || '')} (${escapeHtml(pac.fuso_horario || '')}) · Disp: ${escapeHtml(pac.disponibilidade || '')}</div>
+          ${pac.whatsapp ? `<div style="margin-top:0.45rem;"><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${prof.nome || 'psicanalista'} do projeto Acolhe. Vamos combinar nossa sessão?`)}" target="_blank">Chamar no WhatsApp</a></div>` : ''}
+        </div>
+        <div class="info-row">
+          <span>Demanda & Condição Informada na Triagem</span>
+          <strong>${escapeHtml(pac.demanda_categoria || '')}</strong>
+          <p style="white-space:pre-wrap; margin-top:0.25rem;">${escapeHtml(pac.demanda_resumo || '')}</p>
+          <small style="display:block; margin-top:0.3rem; color:var(--text-muted);">Pode investir após 4 sessões: ${escapeHtml(pac.quanto_pode_investir || '-')} (${escapeHtml(pac.exclusivo_gratuito || '')})</small>
+        </div>
+        <div style="background:var(--bg-subtle); padding:0.95rem; border-radius:10px; margin-top:0.9rem; border:1px solid var(--border-color);">
+          <div class="grid-2">
+            <div class="form-group"><label>Etapa do Acompanhamento</label><select id="enc-edit-status">
+              <option value="Encaminhado" ${enc.status === 'Encaminhado' ? 'selected' : ''}>Encaminhado</option>
+              <option value="Sessões gratuitas (em curso)" ${enc.status === 'Sessões gratuitas (em curso)' ? 'selected' : ''}>Sessões gratuitas (em curso)</option>
+              <option value="Continuidade valor social" ${enc.status === 'Continuidade valor social' ? 'selected' : ''}>Continuidade valor social</option>
+              <option value="Encerrado" ${enc.status === 'Encerrado' ? 'selected' : ''}>Encerrado</option>
+            </select></div>
+            <div class="form-group"><label>Sessões gratuitas realizadas (0 a 4)</label><input type="number" id="enc-edit-sessoes" min="0" max="4" value="${enc.sessoes_gratuitas_realizadas}"></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Data da próxima sessão</label><input type="date" id="enc-edit-data" value="${enc.proxima_sessao_data || ''}"></div>
+            <div class="form-group"><label>Horário</label><input type="text" id="enc-edit-hora" value="${escapeHtml(enc.proxima_sessao_hora || '')}" placeholder="Ex: 18:00 (CET)"></div>
+          </div>
+          <div class="form-group"><label>Valor social acordado (após as 4 sessões)</label><input type="text" id="enc-edit-valor" value="${escapeHtml(enc.valor_social_acordado || '')}" placeholder="Ex: € 25 / R$ 80 por sessão"></div>
+          <div class="form-group"><label>Link da sala virtual</label><input type="text" id="enc-edit-link" value="${escapeHtml(enc.link_sala || '')}" placeholder="https://meet.jit.si/..."></div>
+          <div class="form-group"><label>Observações do encaminhamento</label><textarea id="enc-edit-obs" rows="2">${escapeHtml(enc.observacoes_match || '')}</textarea></div>
+          <button class="btn-primary" onclick="salvarEncaminhamento(${enc.id})">Salvar Atualização</button>
+        </div>`;
+      openDetailModal('Acompanhamento do Caso', html);
+    }
+
+    async function salvarEncaminhamento(encId) {
+      const payload = {
+        status: document.getElementById('enc-edit-status').value,
+        sessoes_gratuitas_realizadas: Math.max(0, Math.min(4, parseInt(document.getElementById('enc-edit-sessoes').value) || 0)),
+        proxima_sessao_data: document.getElementById('enc-edit-data').value || null,
+        proxima_sessao_hora: document.getElementById('enc-edit-hora').value.trim(),
+        valor_social_acordado: document.getElementById('enc-edit-valor').value.trim(),
+        link_sala: document.getElementById('enc-edit-link').value.trim(),
+        observacoes_match: document.getElementById('enc-edit-obs').value.trim()
+      };
+      try {
+        const { error } = await db.from('rede_encaminhamentos').update(payload).eq('id', encId);
+        if (error) throw error;
+        closeDetailModal();
+        if (currentRole === 'admin') await carregarDadosAdmin();
+        else await carregarDadosProfissional();
+      } catch (err) { alert('Erro ao salvar acompanhamento: ' + err.message); }
+    }
+
+    async function carregarDadosProfissional() {
+      try {
+        const { data: { user } } = await db.auth.getUser();
+        const { data: prof } = await db.from('rede_profissionais').select('*').eq('user_id', user.id).maybeSingle();
+        profState.perfil = prof;
+        if (!prof) {
+          document.getElementById('prof-welcome-name').innerText = 'Perfil não encontrado';
+          document.getElementById('prof-pending-banner').style.display = 'block';
+          document.getElementById('prof-pending-msg').innerText = 'Não localizamos sua ficha de psicanalista vinculada a este e-mail. Entre em contato com a coordenação do Acolhe.';
+          document.getElementById('prof-active-area').style.display = 'none';
+          return;
+        }
+        document.getElementById('prof-welcome-name').innerText = prof.nome;
+        document.getElementById('prof-status-line').innerHTML = `Status atual: ${statusBadge(prof.status)}`;
+        if (prof.status === 'Para aprovação' || prof.status === 'Recusado') {
+          document.getElementById('prof-pending-banner').style.display = 'block';
+          document.getElementById('prof-active-area').style.display = 'none';
+          if (prof.status === 'Recusado') document.getElementById('prof-pending-msg').innerText = 'Neste momento sua candidatura não foi selecionada para a rede ativa. Em caso de dúvida, fale com a coordenação.';
+          return;
+        }
+        document.getElementById('prof-pending-banner').style.display = 'none';
+        document.getElementById('prof-active-area').style.display = 'block';
+        document.getElementById('prof-info-resumo').innerText = `${prof.vagas_disponiveis} vaga(s) aberta(s) · ${prof.disponibilidade} · Valor social: ${prof.valor_social}`;
+        const [resEnc, resPac, resDia] = await Promise.all([
+          db.from('rede_encaminhamentos').select('*').order('id', { ascending: false }),
+          db.from('rede_pacientes').select('*'),
+          db.from('rede_diarios').select('*').order('id', { ascending: false })
+        ]);
+        const pacientesMap = new Map((resPac.data || []).map(p => [p.id, p]));
+        profState.encaminhamentos = (resEnc.data || []).map(e => ({ ...e, paciente: pacientesMap.get(e.paciente_id) || {} }));
+        profState.diarios = resDia.data || [];
+        renderProfTabela();
+      } catch (err) { alert('Erro ao carregar área do profissional: ' + err.message); }
+    }
+
+    function switchProfTab(tab) {
+      currentProfTab = tab;
+      document.querySelectorAll('#prof-dashboard .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('prof-tab-' + tab)?.classList.add('active');
+      renderProfTabela();
+    }
+
+    function renderProfTabela() {
+      const table = document.getElementById('prof-table');
+      const thead = table.querySelector('thead'), tbody = table.querySelector('tbody');
+      thead.innerHTML = ''; tbody.innerHTML = '';
+      if (currentProfTab === 'pacientes') {
+        thead.innerHTML = `<tr><th>Paciente</th><th>Local / Horário</th><th>4 Sessões Gratuitas</th><th>Etapa</th><th>Ações</th></tr>`;
+        if (profState.encaminhamentos.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Você ainda não possui pacientes encaminhados pela coordenação.</td></tr>`; return; }
+        profState.encaminhamentos.forEach(enc => {
+          const pac = enc.paciente || {};
+          tbody.innerHTML += `<tr>
+            <td><strong>${escapeHtml(pac.nome || 'Paciente')}</strong><br><small style="color:var(--text-muted);">${escapeHtml(pac.demanda_categoria || '')}</small></td>
+            <td>${escapeHtml(pac.pais || '')}<br><small style="color:var(--text-muted);">${escapeHtml(pac.disponibilidade || '')}</small></td>
+            <td><div class="session-counter"><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas - 1})">-</button><span style="font-weight:600; font-size:0.82rem;">${enc.sessoes_gratuitas_realizadas}/4</span><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas + 1})">+</button></div></td>
+            <td>${statusBadge(enc.status)}</td>
+            <td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalEncaminhamento(${enc.id}, false)">Abrir Caso</button>${pac.whatsapp ? `<a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${profState.perfil.nome} do Acolhe.`)}" target="_blank">WhatsApp</a>` : ''}</div></td>
+          </tr>`;
+        });
+      } else {
+        thead.innerHTML = `<tr><th>Paciente</th><th>Tipo</th><th>Relato</th><th>Data</th></tr>`;
+        if (profState.diarios.length === 0) { tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum relato no diário dos seus pacientes ainda.</td></tr>`; return; }
+        profState.diarios.forEach(d => {
+          const dt = d.created_at ? new Date(d.created_at).toLocaleDateString('pt-BR') : '';
+          tbody.innerHTML += `<tr><td><strong>${escapeHtml(d.paciente_nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(d.paciente_email)}</small></td><td><span class="badge badge-gray">${escapeHtml(d.tipo)}</span></td><td style="max-width:320px; white-space:pre-wrap; font-size:0.82rem;">${escapeHtml(d.conteudo)}</td><td><small style="color:var(--text-muted);">${dt}</small></td></tr>`;
+        });
+      }
+    }
+
+    function abrirModalMeuPerfilProf() {
+      const p = profState.perfil;
+      if (!p) return;
+      const html = `
+        <div class="form-group"><label>Meu Status de Disponibilidade</label><select id="meu-prof-status">
+          <option value="Aprovado - Aguardando paciente" ${p.status === 'Aprovado - Aguardando paciente' ? 'selected' : ''}>Aprovado - Aguardando paciente</option>
+          <option value="Em atendimento" ${p.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option>
+          <option value="Pausado" ${p.status === 'Pausado' ? 'selected' : ''}>Pausado (sem vagas no momento)</option>
+        </select></div>
+        <div class="form-group"><label>Quantidade de vagas disponíveis</label><input type="number" id="meu-prof-vagas" min="0" max="20" value="${p.vagas_disponiveis}"></div>
+        <div class="form-group"><label>Horários disponíveis</label><input type="text" id="meu-prof-disp" value="${escapeHtml(p.disponibilidade)}"></div>
+        <div class="form-group"><label>Valor social após as 4 sessões</label><input type="text" id="meu-prof-valor" value="${escapeHtml(p.valor_social)}"></div>
+        <button class="btn-primary" onclick="salvarMeuPerfilProf()">Salvar Disponibilidade</button>`;
+      openDetailModal('Minha Disponibilidade na Rede', html);
+    }
+
+    async function salvarMeuPerfilProf() {
+      const payload = {
+        status: document.getElementById('meu-prof-status').value,
+        vagas_disponiveis: parseInt(document.getElementById('meu-prof-vagas').value) || 0,
+        disponibilidade: document.getElementById('meu-prof-disp').value.trim(),
+        valor_social: document.getElementById('meu-prof-valor').value.trim()
+      };
+      try {
+        const { error } = await db.from('rede_profissionais').update(payload).eq('id', profState.perfil.id);
+        if (error) throw error;
+        closeDetailModal();
+        await carregarDadosProfissional();
+      } catch (err) { alert('Erro ao atualizar perfil: ' + err.message); }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const { data: { session } } = await db.auth.getSession();
+      if (session) await carregarPortalPorPerfil();
+    });
+  </script>
+</body>
+</html>
