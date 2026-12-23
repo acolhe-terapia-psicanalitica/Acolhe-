@@ -63,6 +63,7 @@
     label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 0.35rem; color: var(--text-main); }
     input, select, textarea { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-subtle); font-family: var(--font-family); font-size: 0.95rem; color: var(--text-main); outline: none; -webkit-appearance: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--earth-accent); background: #FFF; }
+    .phone-row { display: grid; grid-template-columns: 128px 1fr; gap: 0.45rem; }
     .checkbox-row { display: flex; align-items: flex-start; gap: 0.65rem; background: var(--bg-subtle); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 1.2rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
     .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; -webkit-appearance: checkbox; appearance: checkbox; accent-color: var(--earth-dark); }
     .cert-upload-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; background: var(--bg-subtle); border: 1.5px dashed var(--earth-accent); color: var(--earth-dark); border-radius: 8px; padding: 0.78rem 1rem; font-size: 0.85rem; font-weight: 500; font-family: var(--font-family); width: 100%; cursor: pointer; }
@@ -180,7 +181,25 @@
           </div>
           <div class="grid-2">
             <div class="form-group"><label>E-mail</label><input type="email" name="email" placeholder="marina@exemplo.com" required></div>
-            <div class="form-group"><label>WhatsApp (com DDI do país)</label><input type="tel" name="whatsapp" placeholder="Ex: +33 6 12 34 56 78 ou +55 11..." required></div>
+            <div class="form-group">
+              <label>WhatsApp (escolha o código do país + número)</label>
+              <div class="phone-row">
+                <select name="ddi">
+                  <option value="+33">+33 (França)</option>
+                  <option value="+55">+55 (Brasil)</option>
+                  <option value="+351">+351 (Portugal)</option>
+                  <option value="+34">+34 (Espanha)</option>
+                  <option value="+39">+39 (Itália)</option>
+                  <option value="+44">+44 (Reino Unido)</option>
+                  <option value="+49">+49 (Alemanha)</option>
+                  <option value="+353">+353 (Irlanda)</option>
+                  <option value="+41">+41 (Suíça)</option>
+                  <option value="+1">+1 (EUA/Canadá)</option>
+                  <option value="">Outro (+DDI)</option>
+                </select>
+                <input type="tel" name="whatsapp" placeholder="Ex: 6 12 34 56 78" required>
+              </div>
+            </div>
           </div>
           <div class="grid-2">
             <div class="form-group"><label>País onde mora atualmente</label><input type="text" name="pais" placeholder="Ex: França, Portugal, Brasil..." required></div>
@@ -227,7 +246,25 @@
           <div class="section-block-title">1. Contato e Acesso ao Portal</div>
           <div class="grid-2">
             <div class="form-group"><label>Nome completo</label><input type="text" name="nome" placeholder="Ex: Dra. Beatriz Campos" required></div>
-            <div class="form-group"><label>WhatsApp (com DDI)</label><input type="tel" name="whatsapp" placeholder="Ex: +55 11 98888-0000 ou +33..." required></div>
+            <div class="form-group">
+              <label>WhatsApp (código do país + número)</label>
+              <div class="phone-row">
+                <select name="ddi">
+                  <option value="+55">+55 (Brasil)</option>
+                  <option value="+33">+33 (França)</option>
+                  <option value="+351">+351 (Portugal)</option>
+                  <option value="+34">+34 (Espanha)</option>
+                  <option value="+39">+39 (Itália)</option>
+                  <option value="+44">+44 (Reino Unido)</option>
+                  <option value="+49">+49 (Alemanha)</option>
+                  <option value="+353">+353 (Irlanda)</option>
+                  <option value="+41">+41 (Suíça)</option>
+                  <option value="+1">+1 (EUA/Canadá)</option>
+                  <option value="">Outro (+DDI)</option>
+                </select>
+                <input type="tel" name="whatsapp" placeholder="Ex: 11 98888-0000" required>
+              </div>
+            </div>
           </div>
           <div class="grid-2">
             <div class="form-group"><label>E-mail (será seu login no Portal)</label><input type="email" name="email" placeholder="beatriz@exemplo.com" required></div>
@@ -375,10 +412,48 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function buildWppLink(rawPhone, message) {
-      const digits = (rawPhone || '').replace(/\D/g, '');
-      if (!digits) return '';
-      const finalNumber = (digits.length <= 11 && !String(rawPhone).trim().startsWith('+')) ? '55' + digits : digits;
+    function inferirDDIPorPais(pais) {
+      const p = (pais || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (p.includes('franc') || p.includes('paris') || p.includes('lyon')) return '33';
+      if (p.includes('portug') || p.includes('lisbo')) return '351';
+      if (p.includes('espanh') || p.includes('spain') || p.includes('madrid') || p.includes('barcel')) return '34';
+      if (p.includes('reino') || p.includes('inglat') || p.includes('uk') || p.includes('londr')) return '44';
+      if (p.includes('aleman') || p.includes('german')) return '49';
+      if (p.includes('suic') || p.includes('switz')) return '41';
+      if (p.includes('irland') || p.includes('dubl')) return '353';
+      if (p.includes('ital')) return '39';
+      if (p.includes('eua') || p.includes('estados unidos') || p.includes('usa') || p.includes('canad')) return '1';
+      return '55';
+    }
+
+    function formatarWhatsappParaSalvar(ddi, rawPhone) {
+      const raw = String(rawPhone || '').trim();
+      let d = raw.replace(/\D/g, '');
+      if (!d) return '';
+      if (raw.startsWith('+')) return '+' + d.replace(/^(33|44|49|41|353|34|351|55)0+/, '$1');
+      if (d.startsWith('00')) return '+' + d.slice(2).replace(/^(33|44|49|41|353|34|351|55)0+/, '$1');
+      const ddiCode = (ddi || '').replace(/\D/g, '');
+      if (!ddiCode) return '+' + d;
+      if (ddiCode !== '39') d = d.replace(/^0+/, '');
+      if (d.startsWith(ddiCode) && ((ddiCode === '55' && d.length >= 12) || (ddiCode !== '55' && d.length >= ddiCode.length + 9))) return '+' + d;
+      return '+' + ddiCode + d;
+    }
+
+    function buildWppLink(rawPhone, message, paisFallback) {
+      const raw = String(rawPhone || '').trim();
+      let d = raw.replace(/\D/g, '');
+      if (!d) return '';
+      let finalNumber = '';
+      if (raw.startsWith('+')) {
+        finalNumber = d.replace(/^(33|44|49|41|353|34|351|55)0+/, '$1');
+      } else if (d.startsWith('00')) {
+        finalNumber = d.slice(2).replace(/^(33|44|49|41|353|34|351|55)0+/, '$1');
+      } else if (d.length >= 12 || (d.startsWith('33') && d.length === 11)) {
+        finalNumber = d.replace(/^(33|44|49|41|353|34|351|55)0+/, '$1');
+      } else {
+        const ddi = inferirDDIPorPais(paisFallback);
+        finalNumber = ddi + (ddi === '39' ? d : d.replace(/^0+/, ''));
+      }
       return `https://wa.me/${finalNumber}${message ? '?text=' + encodeURIComponent(message) : ''}`;
     }
 
@@ -411,15 +486,11 @@
       renderCertificadosSelecionados();
     }
 
-    function removerCertificado(idx) {
-      arquivosCertificados.splice(idx, 1);
-      renderCertificadosSelecionados();
-    }
+    function removerCertificado(idx) { arquivosCertificados.splice(idx, 1); renderCertificadosSelecionados(); }
 
     function renderCertificadosSelecionados() {
       const box = document.getElementById('prof-certificados-lista');
-      if (!box) return;
-      box.innerHTML = arquivosCertificados.map((f, i) => `<div class="cert-item"><span>${escapeHtml(f.name)}</span><button type="button" onclick="removerCertificado(${i})">Remover</button></div>`).join('');
+      if (box) box.innerHTML = arquivosCertificados.map((f, i) => `<div class="cert-item"><span>${escapeHtml(f.name)}</span><button type="button" onclick="removerCertificado(${i})">Remover</button></div>`).join('');
     }
 
     async function handlePacienteSubmit(event) {
@@ -429,7 +500,8 @@
       const fd = new FormData(event.target);
       const payload = {
         nome: fd.get('nome').trim(), idade: parseInt(fd.get('idade')) || null, email: fd.get('email').trim().toLowerCase(),
-        whatsapp: fd.get('whatsapp').trim(), pais: fd.get('pais').trim(), cidade: fd.get('cidade').trim(),
+        whatsapp: formatarWhatsappParaSalvar(fd.get('ddi'), fd.get('whatsapp')),
+        pais: fd.get('pais').trim(), cidade: fd.get('cidade').trim(),
         fuso_horario: fd.get('fuso_horario').trim(), disponibilidade: fd.get('disponibilidade').trim(),
         demanda_categoria: fd.get('demanda_categoria'), demanda_resumo: fd.get('demanda_resumo').trim(),
         ja_fez_terapia: fd.get('ja_fez_terapia'), necessidade_especifica: (fd.get('necessidade_especifica') || '').trim(),
@@ -457,9 +529,7 @@
       try {
         const { data: authData, error: authErr } = await db.auth.signUp({ email, password });
         if (authErr) throw authErr;
-
-        const certificadosPaths = [];
-        const folder = authData.user ? authData.user.id : ('cand_' + Date.now());
+        const certificadosPaths = [], folder = authData.user ? authData.user.id : ('cand_' + Date.now());
         for (let i = 0; i < arquivosCertificados.length; i++) {
           const file = arquivosCertificados[i];
           const safeName = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -468,10 +538,10 @@
           if (upErr) throw upErr;
           certificadosPaths.push({ name: file.name, path: filePath });
         }
-
         const payload = {
           user_id: authData.user ? authData.user.id : null, nome: fd.get('nome').trim(), email,
-          whatsapp: fd.get('whatsapp').trim(), pais_residencia: fd.get('pais_residencia').trim(), fuso_horario: fd.get('fuso_horario').trim(),
+          whatsapp: formatarWhatsappParaSalvar(fd.get('ddi'), fd.get('whatsapp')),
+          pais_residencia: fd.get('pais_residencia').trim(), fuso_horario: fd.get('fuso_horario').trim(),
           formacao: fd.get('formacao').trim(), tempo_atuacao: fd.get('tempo_atuacao').trim(), analise_pessoal: fd.get('analise_pessoal').trim(),
           supervisao: fd.get('supervisao').trim(), publico_experiencia: (fd.get('publico_experiencia') || '').trim(),
           abordagem: fd.get('abordagem').trim(), modalidade: fd.get('modalidade'), vagas_disponiveis: parseInt(fd.get('vagas_disponiveis')) || 1,
@@ -607,14 +677,14 @@
         lista.forEach(p => {
           const mc = adminState.encaminhamentos.filter(e => e.profissional_id === p.id && e.status !== 'Encerrado').length;
           const certsCount = Array.isArray(p.certificados_paths) ? p.certificados_paths.length : 0;
-          tbody.innerHTML += `<tr><td><strong>${escapeHtml(p.nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(p.email)}${certsCount ? ` · ${certsCount} cert.` : ''}</small></td><td>${escapeHtml(p.pais_residencia)}<br><small style="color:var(--text-muted);">${escapeHtml(p.fuso_horario)}</small></td><td><strong>${p.vagas_disponiveis} vaga(s)</strong> (${mc} ativo(s))<br><small style="color:var(--text-muted);">${escapeHtml(p.valor_social)}</small></td><td>${statusBadge(p.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalProfissionalAdmin(${p.id})">Avaliar / Gerir</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é da coordenação do Acolhe.`)}" target="_blank">WhatsApp</a></div></td></tr>`;
+          tbody.innerHTML += `<tr><td><strong>${escapeHtml(p.nome)}</strong><br><small style="color:var(--text-muted);">${escapeHtml(p.email)}${certsCount ? ` · ${certsCount} cert.` : ''}</small></td><td>${escapeHtml(p.pais_residencia)}<br><small style="color:var(--text-muted);">${escapeHtml(p.fuso_horario)}</small></td><td><strong>${p.vagas_disponiveis} vaga(s)</strong> (${mc} ativo(s))<br><small style="color:var(--text-muted);">${escapeHtml(p.valor_social)}</small></td><td>${statusBadge(p.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalProfissionalAdmin(${p.id})">Avaliar / Gerir</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é da coordenação do Acolhe.`, p.pais_residencia)}" target="_blank">WhatsApp</a></div></td></tr>`;
         });
       } else if (currentAdminTab === 'pacientes') {
         thead.innerHTML = `<tr><th>Paciente</th><th>Local / Fuso</th><th>Demanda / Financeiro</th><th>Status</th><th>Ações</th></tr>`;
         const lista = currentAdminFilter === 'Todos' ? adminState.pacientes : adminState.pacientes.filter(p => p.status === currentAdminFilter);
         if (lista.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Nenhum paciente neste filtro.</td></tr>`; return; }
         lista.forEach(pac => {
-          tbody.innerHTML += `<tr><td><strong>${escapeHtml(pac.nome)}</strong> (${pac.idade || '-'})<br><small style="color:var(--text-muted);">${escapeHtml(pac.email)}</small></td><td>${escapeHtml(pac.pais)} (${escapeHtml(pac.cidade || '-')})<br><small style="color:var(--text-muted);">${escapeHtml(pac.fuso_horario)}</small></td><td><span style="font-weight:500;">${escapeHtml(pac.demanda_categoria)}</span><br><small style="color:var(--text-muted);">Investe: ${escapeHtml(pac.quanto_pode_investir)}</small></td><td>${statusBadge(pac.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalPacienteAdmin(${pac.id})">Ficha / Encaminhar</button><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, aqui é da coordenação do Acolhe sobre sua solicitação.`)}" target="_blank">WhatsApp</a></div></td></tr>`;
+          tbody.innerHTML += `<tr><td><strong>${escapeHtml(pac.nome)}</strong> (${pac.idade || '-'})<br><small style="color:var(--text-muted);">${escapeHtml(pac.email)}</small></td><td>${escapeHtml(pac.pais)} (${escapeHtml(pac.cidade || '-')})<br><small style="color:var(--text-muted);">${escapeHtml(pac.fuso_horario)}</small></td><td><span style="font-weight:500;">${escapeHtml(pac.demanda_categoria)}</span><br><small style="color:var(--text-muted);">Investe: ${escapeHtml(pac.quanto_pode_investir)}</small></td><td>${statusBadge(pac.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalPacienteAdmin(${pac.id})">Ficha / Encaminhar</button><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, aqui é da coordenação do Acolhe sobre sua solicitação.`, pac.pais)}" target="_blank">WhatsApp</a></div></td></tr>`;
         });
       } else if (currentAdminTab === 'encaminhamentos') {
         thead.innerHTML = `<tr><th>Paciente</th><th>Psicanalista</th><th>4 Sessões Gratuitas</th><th>Status</th><th>Ações</th></tr>`;
@@ -667,18 +737,21 @@
             <div class="form-group"><label>Status na Rede</label><select id="adm-prof-status"><option value="Para aprovação" ${p.status === 'Para aprovação' ? 'selected' : ''}>Para aprovação</option><option value="Aprovado - Aguardando paciente" ${p.status === 'Aprovado - Aguardando paciente' ? 'selected' : ''}>Aprovado - Aguardando paciente</option><option value="Em atendimento" ${p.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option><option value="Pausado" ${p.status === 'Pausado' ? 'selected' : ''}>Pausado</option><option value="Recusado" ${p.status === 'Recusado' ? 'selected' : ''}>Recusado</option></select></div>
             <div class="form-group"><label>Vagas disponíveis</label><input type="number" id="adm-prof-vagas" min="0" value="${p.vagas_disponiveis}"></div>
           </div>
-          <div class="form-group"><label>Valor social de referência</label><input type="text" id="adm-prof-valor" value="${escapeHtml(p.valor_social)}"></div>
+          <div class="grid-2">
+            <div class="form-group"><label>WhatsApp (com +DDI)</label><input type="text" id="adm-prof-wpp" value="${escapeHtml(p.whatsapp)}"></div>
+            <div class="form-group"><label>Valor social de referência</label><input type="text" id="adm-prof-valor" value="${escapeHtml(p.valor_social)}"></div>
+          </div>
           <div class="form-group"><label>Notas internas da coordenação</label><textarea id="adm-prof-notas" rows="2">${escapeHtml(p.notas_admin || '')}</textarea></div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-primary" style="flex:1;" onclick="salvarProfissionalAdmin(${p.id})">Salvar Alterações</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é do Acolhe!`)}" target="_blank">WhatsApp</a></div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-primary" style="flex:1;" onclick="salvarProfissionalAdmin(${p.id})">Salvar Alterações</button><a class="btn-wpp" href="${buildWppLink(p.whatsapp, `Olá ${p.nome}, aqui é do Acolhe!`, p.pais_residencia)}" target="_blank">WhatsApp</a></div>
         </div>`;
       openDetailModal('Ficha do Psicanalista', html);
       carregarLinksCertificadosAdmin(certs);
     }
 
     async function salvarProfissionalAdmin(id) {
-      const status = document.getElementById('adm-prof-status').value, vagas_disponiveis = parseInt(document.getElementById('adm-prof-vagas').value) || 0, valor_social = document.getElementById('adm-prof-valor').value.trim(), notas_admin = document.getElementById('adm-prof-notas').value.trim();
+      const status = document.getElementById('adm-prof-status').value, vagas_disponiveis = parseInt(document.getElementById('adm-prof-vagas').value) || 0, whatsapp = document.getElementById('adm-prof-wpp').value.trim(), valor_social = document.getElementById('adm-prof-valor').value.trim(), notas_admin = document.getElementById('adm-prof-notas').value.trim();
       try {
-        const { error } = await db.from('rede_profissionais').update({ status, vagas_disponiveis, valor_social, notas_admin }).eq('id', id);
+        const { error } = await db.from('rede_profissionais').update({ status, vagas_disponiveis, whatsapp, valor_social, notas_admin }).eq('id', id);
         if (error) throw error;
         closeDetailModal(); await carregarDadosAdmin();
       } catch (err) { alert('Erro ao atualizar profissional: ' + err.message); }
@@ -698,10 +771,13 @@
         <div class="info-row"><span>Financeiro</span><strong>Trabalha: ${escapeHtml(pac.trabalha_atualmente)} · Renda: ${escapeHtml(pac.faixa_renda)}<br>Investimento possível: ${escapeHtml(pac.quanto_pode_investir)} · ${escapeHtml(pac.exclusivo_gratuito)}</strong></div>
         <div class="info-row"><span>Preferências</span><strong>${escapeHtml(pac.pref_genero)} · ${escapeHtml(pac.pref_modalidade)} · Idade prof: ${escapeHtml(pac.pref_faixa_etaria || 'Indiferente')}</strong></div>
         <div style="background:var(--bg-subtle); padding:0.95rem; border-radius:10px; margin-top:1rem; border:1px solid var(--border-color);">
-          <strong style="font-size:0.8rem; text-transform:uppercase; display:block; margin-bottom:0.55rem;">Status & Notas da Triagem</strong>
-          <div class="form-group"><label>Status do Paciente</label><select id="adm-pac-status"><option value="Solicitado / Triagem" ${pac.status === 'Solicitado / Triagem' ? 'selected' : ''}>Solicitado / Triagem</option><option value="Aguardando especialista" ${pac.status === 'Aguardando especialista' ? 'selected' : ''}>Aguardando especialista</option><option value="Em atendimento" ${pac.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option><option value="Concluído" ${pac.status === 'Concluído' ? 'selected' : ''}>Concluído</option><option value="Arquivado" ${pac.status === 'Arquivado' ? 'selected' : ''}>Arquivado</option></select></div>
+          <strong style="font-size:0.8rem; text-transform:uppercase; display:block; margin-bottom:0.55rem;">Status, WhatsApp & Notas</strong>
+          <div class="grid-2">
+            <div class="form-group"><label>Status do Paciente</label><select id="adm-pac-status"><option value="Solicitado / Triagem" ${pac.status === 'Solicitado / Triagem' ? 'selected' : ''}>Solicitado / Triagem</option><option value="Aguardando especialista" ${pac.status === 'Aguardando especialista' ? 'selected' : ''}>Aguardando especialista</option><option value="Em atendimento" ${pac.status === 'Em atendimento' ? 'selected' : ''}>Em atendimento</option><option value="Concluído" ${pac.status === 'Concluído' ? 'selected' : ''}>Concluído</option><option value="Arquivado" ${pac.status === 'Arquivado' ? 'selected' : ''}>Arquivado</option></select></div>
+            <div class="form-group"><label>WhatsApp (com +DDI)</label><input type="text" id="adm-pac-wpp" value="${escapeHtml(pac.whatsapp)}"></div>
+          </div>
           <div class="form-group"><label>Notas da coordenação</label><textarea id="adm-pac-notas" rows="2">${escapeHtml(pac.notas_admin || '')}</textarea></div>
-          <button class="btn-secondary" style="width:100%; background:#FFF;" onclick="salvarPacienteAdmin(${pac.id})">Atualizar Status / Notas</button>
+          <button class="btn-secondary" style="width:100%; background:#FFF;" onclick="salvarPacienteAdmin(${pac.id})">Atualizar Status / WhatsApp / Notas</button>
         </div>
         <div style="background:#FFF; padding:0.95rem; border-radius:10px; margin-top:0.9rem; border:1px solid var(--earth-accent);">
           <strong style="font-size:0.82rem; color:var(--earth-dark); display:block; margin-bottom:0.55rem;">Encaminhar para Especialista (Criar Match)</strong>
@@ -714,7 +790,7 @@
 
     async function salvarPacienteAdmin(id) {
       try {
-        const { error } = await db.from('rede_pacientes').update({ status: document.getElementById('adm-pac-status').value, notas_admin: document.getElementById('adm-pac-notas').value.trim() }).eq('id', id);
+        const { error } = await db.from('rede_pacientes').update({ status: document.getElementById('adm-pac-status').value, whatsapp: document.getElementById('adm-pac-wpp').value.trim(), notas_admin: document.getElementById('adm-pac-notas').value.trim() }).eq('id', id);
         if (error) throw error;
         closeDetailModal(); await carregarDadosAdmin();
       } catch (err) { alert('Erro ao atualizar paciente: ' + err.message); }
@@ -761,7 +837,7 @@
       const prof = isAdmin ? (adminState.profissionais.find(p => p.id === enc.profissional_id) || {}) : (profState.perfil || {});
       const html = `
         <div style="margin-bottom:0.9rem;">${statusBadge(enc.status)}<h2 style="font-size:1.2rem; margin-top:0.35rem;">${escapeHtml(pac.nome || 'Paciente')}</h2><small style="color:var(--text-muted);">Psicanalista: ${escapeHtml(prof.nome || '')}</small></div>
-        <div class="info-row"><span>Contato & Localização do Paciente</span><strong>${escapeHtml(pac.email || '')} · ${escapeHtml(pac.whatsapp || '')}</strong><div style="margin-top:0.25rem; font-size:0.8rem; color:var(--text-muted);">${escapeHtml(pac.cidade || '')}, ${escapeHtml(pac.pais || '')} (${escapeHtml(pac.fuso_horario || '')}) · Disp: ${escapeHtml(pac.disponibilidade || '')}</div>${pac.whatsapp ? `<div style="margin-top:0.45rem;"><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${prof.nome || 'psicanalista'} do projeto Acolhe. Vamos combinar nossa sessão?`)}" target="_blank">Chamar no WhatsApp</a></div>` : ''}</div>
+        <div class="info-row"><span>Contato & Localização do Paciente</span><strong>${escapeHtml(pac.email || '')} · ${escapeHtml(pac.whatsapp || '')}</strong><div style="margin-top:0.25rem; font-size:0.8rem; color:var(--text-muted);">${escapeHtml(pac.cidade || '')}, ${escapeHtml(pac.pais || '')} (${escapeHtml(pac.fuso_horario || '')}) · Disp: ${escapeHtml(pac.disponibilidade || '')}</div>${pac.whatsapp ? `<div style="margin-top:0.45rem;"><a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${prof.nome || 'psicanalista'} do projeto Acolhe. Vamos combinar nossa sessão?`, pac.pais)}" target="_blank">Chamar no WhatsApp</a></div>` : ''}</div>
         <div class="info-row"><span>Demanda & Condição Informada</span><strong>${escapeHtml(pac.demanda_categoria || '')}</strong><p style="white-space:pre-wrap; margin-top:0.25rem;">${escapeHtml(pac.demanda_resumo || '')}</p><small style="display:block; margin-top:0.3rem; color:var(--text-muted);">Pode investir após 4 sessões: ${escapeHtml(pac.quanto_pode_investir || '-')} (${escapeHtml(pac.exclusivo_gratuito || '')})</small></div>
         <div style="background:var(--bg-subtle); padding:0.95rem; border-radius:10px; margin-top:0.9rem; border:1px solid var(--border-color);">
           <div class="grid-2">
@@ -848,7 +924,7 @@
         if (profState.encaminhamentos.length === 0) { tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:1.5rem;">Você ainda não possui pacientes encaminhados pela coordenação.</td></tr>`; return; }
         profState.encaminhamentos.forEach(enc => {
           const pac = enc.paciente || {};
-          tbody.innerHTML += `<tr><td><strong>${escapeHtml(pac.nome || 'Paciente')}</strong><br><small style="color:var(--text-muted);">${escapeHtml(pac.demanda_categoria || '')}</small></td><td>${escapeHtml(pac.pais || '')}<br><small style="color:var(--text-muted);">${escapeHtml(pac.disponibilidade || '')}</small></td><td><div class="session-counter"><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas - 1})">-</button><span style="font-weight:600; font-size:0.82rem;">${enc.sessoes_gratuitas_realizadas}/4</span><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas + 1})">+</button></div></td><td>${statusBadge(enc.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalEncaminhamento(${enc.id}, false)">Abrir Caso</button>${pac.whatsapp ? `<a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${profState.perfil.nome} do Acolhe.`)}" target="_blank">WhatsApp</a>` : ''}</div></td></tr>`;
+          tbody.innerHTML += `<tr><td><strong>${escapeHtml(pac.nome || 'Paciente')}</strong><br><small style="color:var(--text-muted);">${escapeHtml(pac.demanda_categoria || '')}</small></td><td>${escapeHtml(pac.pais || '')}<br><small style="color:var(--text-muted);">${escapeHtml(pac.disponibilidade || '')}</small></td><td><div class="session-counter"><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas - 1})">-</button><span style="font-weight:600; font-size:0.82rem;">${enc.sessoes_gratuitas_realizadas}/4</span><button onclick="alterarSessoesGratuitas(${enc.id}, ${enc.sessoes_gratuitas_realizadas + 1})">+</button></div></td><td>${statusBadge(enc.status)}</td><td><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><button class="btn-ficha" onclick="abrirModalEncaminhamento(${enc.id}, false)">Abrir Caso</button>${pac.whatsapp ? `<a class="btn-wpp" href="${buildWppLink(pac.whatsapp, `Olá ${pac.nome}, sou ${profState.perfil.nome} do Acolhe.`, pac.pais)}" target="_blank">WhatsApp</a>` : ''}</div></td></tr>`;
         });
       } else {
         thead.innerHTML = `<tr><th>Paciente</th><th>Tipo</th><th>Relato</th><th>Data</th></tr>`;
